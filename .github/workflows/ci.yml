@@ -30,10 +30,13 @@ jobs:
           ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/pulse-api.log 2>&1 &
           cd ../frontend
           npm run start > /tmp/pulse-web.log 2>&1 &
-          npx wait-on http://127.0.0.1:3000/api/health --timeout 60000
+          ../.venv/bin/python ../scripts/wait_http.py http://127.0.0.1:3000/api/health
           npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: browser-diagnostics
-          path: frontend/test-results
+          path: |
+            frontend/test-results
+            /tmp/pulse-api.log
+            /tmp/pulse-web.log
