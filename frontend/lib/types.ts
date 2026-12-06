@@ -1,0 +1,102 @@
+export type Row = Record<string, unknown>;
+export type Instrument = {
+  id: string;
+  name: string;
+  ticker: string;
+  market: string;
+  currency: string;
+  type: string;
+  quote_basis: string;
+};
+export type Market = {
+  symbol: string;
+  stale: boolean;
+  demo: boolean;
+  source: string;
+  as_of: string;
+  fetched_at: string;
+  candidate: boolean;
+  indicators: {
+    price: string;
+    ema20: number;
+    ema50: number;
+    rsi14: number;
+    atr14: number;
+    relative_volume: number;
+  };
+  series: { at: number; close: string }[];
+};
+export type Holding = {
+  key: string;
+  account: string;
+  instrument: string;
+  metadata: Instrument;
+  quantity: string;
+  cost: string;
+  realized: string;
+  value: string | null;
+  unrealized: string | null;
+  price: { at: string; source: string } | null;
+  fx: Row | null;
+  ratio_history: Row[];
+};
+export type Position = {
+  mode: string;
+  symbol: string;
+  quantity: string;
+  cost: string;
+  realized: string;
+  unrealized: string | null;
+  stop: string;
+  target: string;
+};
+export type Budget = {
+  total_usd: string;
+  threshold_usd: string;
+  spent_usd: string;
+  reserved_usd: string;
+  remaining_usd: string;
+  blocked: boolean;
+  warning: boolean;
+  modules: Record<string, string>;
+  usage: Row[];
+  limitation: string;
+};
+export type State = {
+  workspace: string;
+  portfolio: {
+    holdings: Holding[];
+    cash: Record<string, string>;
+    flows: Record<string, string>;
+    known_value: string;
+    incomplete: boolean;
+    missing: string[];
+    reference: string;
+    exposures: Record<string, string>;
+    methodology: string;
+  };
+  monthly: Record<string, string>;
+  markets: Market[];
+  positions: Position[];
+  instrument: Instrument[];
+  movements: Row[];
+  trades: Row[];
+  goal: Row[];
+  notification: Row[];
+  audit: Row[];
+  review: Row[];
+  signals: Row[];
+  risk: Row;
+  profile: Row;
+  scenario: Row | null;
+  budget: Budget;
+  integrations: {
+    public_market_enabled: boolean;
+    ai_enabled: boolean;
+    ai_model: string;
+    rate_date: string;
+    telegram: string;
+    broker: string;
+    reminder: boolean;
+  };
+};

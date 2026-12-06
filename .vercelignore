@@ -1,0 +1,17 @@
+.git
+.env
+**/.env
+**/.env.*
+.venv
+.local
+backups
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.db
+**/*.db-*
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/playwright-report
+**/test-results

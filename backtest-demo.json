@@ -1,0 +1,74 @@
+﻿{
+  "data": "DEMO sint\u00e9tica; no evidencia de rendimiento real ni de IA",
+  "development": {
+    "initial": 1000,
+    "final_marked_net_exit_costs": 1009.811993,
+    "closed_trades": 8,
+    "max_drawdown": 0.004930510687623735,
+    "trades": [
+      {
+        "bar": 310,
+        "pnl": 4.326937
+      },
+      {
+        "bar": 338,
+        "pnl": -3.954519
+      },
+      {
+        "bar": 398,
+        "pnl": 4.327766
+      },
+      {
+        "bar": 426,
+        "pnl": -3.955138
+      },
+      {
+        "bar": 531,
+        "pnl": 4.329255
+      },
+      {
+        "bar": 558,
+        "pnl": -3.955418
+      },
+      {
+        "bar": 620,
+        "pnl": 4.330437
+      },
+      {
+        "bar": 711,
+        "pnl": 4.362673
+      }
+    ],
+    "bars": 520
+  },
+  "out_of_sample": {
+    "initial": 1000,
+    "final_marked_net_exit_costs": 1021.826195,
+    "closed_trades": 5,
+    "max_drawdown": 0.002993069294135675,
+    "trades": [
+      {
+        "bar": 799,
+        "pnl": 4.326842
+      },
+      {
+        "bar": 932,
+        "pnl": 4.353001
+      },
+      {
+        "bar": 1019,
+        "pnl": 4.364733
+      },
+      {
+        "bar": 1104,
+        "pnl": 4.382224
+      },
+      {
+        "bar": 1192,
+        "pnl": 4.399395
+      }
+    ],
+    "bars": 480
+  },
+  "rules": "trend-v1; sin optimizaci\u00f3n; se\u00f1al cierre previo, ejecuci\u00f3n pr\u00f3xima apertura; stop primero; costos 10 bps + deslizamiento 5 bps por lado"
+}
