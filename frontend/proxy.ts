@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import basicAuth from "basic-auth";
+import { parse } from "basic-auth";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 function same(a: string, b: string) {
@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
   if (process.env.HOSTED_MODE !== "true") return NextResponse.next();
   const user = process.env.PULSE_AUTH_USERNAME || "";
   const password = process.env.PULSE_AUTH_PASSWORD || "";
-  const credentials = basicAuth.parse(
+  const credentials = parse(
     request.headers.get("authorization") || "",
   );
   if (
