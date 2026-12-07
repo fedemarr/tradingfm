@@ -2,6 +2,8 @@
 
 Aplicación local en español con dos módulos independientes, demo reproducible y registro persistente. **No envía órdenes**, no maneja claves privadas de Binance y no promete resultados. La IA paga y los mensajes externos están desactivados por defecto. Presupuesto de IA: **USD 5 totales compartidos**, sin recarga ni renovación automática, con umbral de nuevas llamadas de USD 4,50.
 
+También desplegada con acceso privado en **https://tradingfm-three.vercel.app**, con Next.js, FastAPI y PostgreSQL dedicado de Neon en plan gratuito. Acceso, configuración y límites de monitoreo en [HOSTING.md](HOSTING.md). El worker continuo no está activado en la nube; la aplicación muestra el heartbeat real.
+
 ## Inicio rápido en este equipo (PowerShell)
 
 Requisitos: Node 24, `uv` y Python 3.13 (uv puede instalarlo). Las dependencias ya se instalaron durante la implementación.
@@ -212,7 +214,7 @@ Para restaurar en una base NUEVA, conservando la original: detener API/worker; `
 - Cotizaciones de inversiones y ratios son manuales. No hay conexión a broker, fuente oficial automática de CEDEARs, cálculo fiscal argentino ni precios de inversiones en vivo. Son integraciones futuras que requieren revisar disponibilidad/licencia/costos.
 - No se incluyen recomendación de instrumentos concretos, look-through automático de ETFs, TWR/XIRR ni valorización compleja de bonos por flujos/TIR. Se muestran las limitaciones en lugar de estimaciones engañosas.
 - IA real requiere credenciales, modelo y tarifas verificadas; solo se probó con dobles de prueba. No se gastó presupuesto. Telegram no se probó contra una cuenta real ni se enviaron mensajes.
-- Esta es una aplicación personal local, sin órdenes reales y sin despliegue en producción. La robustez de alertas no sustituye protecciones que el usuario configure en su exchange.
+- La aplicación funciona localmente y tiene un despliegue privado en Vercel. No envía órdenes reales. La versión alojada no tiene worker continuo activo; la robustez de alertas no sustituye protecciones que el usuario configure en su exchange.
 
 ## Documentación oficial consultada
 

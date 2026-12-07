@@ -1,5 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": { "*": false, "main": true } },
+  "github": { "silent": true },
   "services": {
     "web": { "root": "frontend/", "framework": "nextjs" },
     "api": { "root": "backend/", "entrypoint": "server:app" }

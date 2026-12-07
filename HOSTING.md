@@ -2,6 +2,10 @@
 
 Repositorio: https://github.com/fedemarr/tradingfm. Proyecto preparado en el equipo `fmcodes-projects` con nombre `tradingfm`.
 
+**Despliegue publicado:** https://tradingfm-three.vercel.app. Next.js y FastAPI respondieron correctamente con autenticación. La base dedicada `tradingfm-db` está conectada a producción en el plan gratuito de Neon. El espacio personal está vacío y el consumo de IA es USD 0. El worker continuo no está activado en la nube.
+
+Acceso privado: Vercel puede pedir iniciar sesión en la cuenta del equipo; después usar el usuario y contraseña de `.local/ACCESO-VERCEL.txt`. Las credenciales no se publicaron en GitHub.
+
 ## Arquitectura alojada
 
 `vercel.json` declara dos servicios bajo el mismo dominio: Next.js en `/` y FastAPI en `/api/*`. Se conserva el funcionamiento local por proxy a `127.0.0.1:8000` cuando no se ejecuta en Vercel.
@@ -23,7 +27,7 @@ El proyecto mantiene la protección de Vercel de la cuenta. Además, interfaz y 
 
 ## Base de datos y worker
 
-La cuenta tiene una integración Neon existente. Sus recursos de otras aplicaciones no se reutilizan. Para este proyecto se propone una base dedicada en el plan `free_v3`, que la CLI identifica como gratuito. Su creación queda condicionada a la autorización expresa del usuario, sin activar Launch/Scale ni mejoras pagas. Si el plan gratuito no está disponible, detener el aprovisionamiento y comunicarlo.
+La cuenta tiene una integración Neon existente. Sus recursos de otras aplicaciones no se reutilizan. Para este proyecto se creó la base dedicada `tradingfm-db` en el plan `free_v3`, confirmado como gratuito por la CLI, al completar el despliegue solicitado. No se activaron Launch/Scale ni mejoras pagas.
 
 El worker continuo está implementado en `backend/app/worker.py` y tiene imagen `backend/worker.Dockerfile`. No está habilitado automáticamente por el archivo actual de Vercel. Activarlo requiere configurar un proceso persistente contra la misma base; el frontend por sí solo no monitorea stops cuando está cerrado. La API muestra el heartbeat real, sin simular un worker activo.
 
@@ -38,7 +42,7 @@ vercel.cmd link --yes --project tradingfm --scope fmcodes-projects
 vercel.cmd deploy --prod --scope fmcodes-projects
 ```
 
-El enlace GitHub→Vercel debe conectarse una vez verificadas las variables y la base. Así, no se generan despliegues incompletos por cada commit de preparación.
+Los despliegues automáticos se limitan a `main`. Las otras ramas no se despliegan automáticamente: no se conectan previews a la base personal de producción. Los comentarios automáticos de Vercel están desactivados. Antes de habilitar previews, usar una base y presupuesto de pruebas separados, sin IA paga.
 
 ## Verificaciones de seguridad agregadas
 
@@ -47,4 +51,4 @@ El enlace GitHub→Vercel debe conectarse una vez verificadas las variables y la
 - Next build y TypeScript pasan con el proxy de autenticación.
 - La inspección `vercel deploy --dry` excluye secretos, bases, backups y datos locales.
 
-El despliegue y PostgreSQL remotos deben verificarse por HTTP y pruebas de persistencia una vez disponibles; preparar los archivos no equivale a haberlos desplegado.
+El despliegue remoto se verificó por HTTP autenticado: interfaz, health, demo y espacio personal. El script `scripts/verify_hosted.py URL --write-demo` verifica además escritura/lectura y anulación de un movimiento ficticio con auditoría, sin modificar el espacio personal ni consumir IA. No se afirma monitoreo continuo mientras el worker no tenga heartbeat.

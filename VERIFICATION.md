@@ -1,5 +1,18 @@
 # Verificación local — 6 de diciembre de 2026
 
+## Actualización: despliegue privado en Vercel
+
+- Publicado en https://tradingfm-three.vercel.app, proyecto `fmcodes-projects/tradingfm`.
+- Base PostgreSQL dedicada `tradingfm-db` de Neon, plan Free confirmado, sin activar planes pagos.
+- HTTP remoto verificado: HTML autenticado 200; API sin autenticación 401; health 200; demo y personal 200.
+- Escritura/lectura remotas y anulación auditada de un movimiento ficticio verificadas en demo. El espacio personal sigue vacío.
+- OpenAI y Telegram desactivados. Consumo persistido USD 0 y sin reservas.
+- El worker continuo NO está activo en la nube. Health informa `sin heartbeat reciente`; no se afirma monitoreo permanente.
+- 26 pruebas backend pasan; TypeScript, build y prueba específica de acceso privado también pasan. El workflow completo de GitHub pasó para la revisión de despliegue.
+- Las observaciones de PostgreSQL/hosting pendientes que aparecen más abajo corresponden a la primera entrega local; esta actualización registra su verificación posterior.
+
+## Registro de la primera entrega local
+
 ## Resultado observado
 
 Pulse ejecutado en Windows, Node 24.15.0, Python 3.13.13 y SQLite. Se inició mediante `scripts/start.ps1`, se detuvo con `scripts/stop.ps1` y se volvió a iniciar conservando la base. Interfaz disponible en http://127.0.0.1:3000 y OpenAPI en http://127.0.0.1:8000/docs. API, base y heartbeat del worker respondieron.
