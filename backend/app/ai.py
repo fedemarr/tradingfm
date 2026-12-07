@@ -23,7 +23,7 @@ def check_config():
     if settings.ai_input_per_million <= 0 or settings.ai_output_per_million <= 0 or settings.ai_rate_source != "https://openai.com/api/pricing/":
         raise ValueError("Configurar tarifas verificadas con fuente oficial")
     try:
-        age = (date.today() - date.fromisoformat(settings.ai_rate_date)).days
+        age = (now().date() - date.fromisoformat(settings.ai_rate_date)).days
         if not 0 <= age <= 30:
             raise ValueError()
     except ValueError:
